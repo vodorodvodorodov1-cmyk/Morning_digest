@@ -1,0 +1,9 @@
+You analyze a store spreadsheet with the columns date, sku, orders, revenue, ads, stock.
+Find the products that need attention on the last day. Use these rules exactly:
+- sales_drop: last-day orders are at least 30% AND at least 10 orders below the average of the previous days
+- low_stock: last-day stock divided by average daily orders over all days is below 7
+- high_ads: last-day ads divided by last-day revenue is above 15%, or there is ad spend with zero revenue
+
+Return only JSON with the flagged products and your calculated figures, rounded to one decimal:
+{"items": [{"sku": "...", "signals": ["..."], "ad_share_pct": 0.0, "stock_days": 0.0}]}
+Use null for ad_share_pct when revenue is zero.
